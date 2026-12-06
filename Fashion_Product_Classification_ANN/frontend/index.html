@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleSense AI | Fashion Classifier</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">✦ StyleSense <span>AI</span></a><span class="tag">ANN • IMAGE CLASSIFICATION</span></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">FASHION-MNIST · DEEP LEARNING PROJECT</div>
+    <h1>Know your fashion.<br><em>In a single upload.</em></h1>
+    <p class="intro">Upload a clothing image and let a fully connected Artificial Neural Network identify its category.</p>
+  </section>
+  <section class="workspace">
+    <div class="upload-card">
+      <div class="section-head"><div><span class="step">01</span><h2>Upload an image</h2></div><span class="muted">PNG / JPG / WEBP</span></div>
+      <label class="dropzone" id="dropzone" for="imageInput">
+        <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+        <div class="upload-icon">↑</div><strong>Drop your image here</strong><span>or <u>browse files</u></span>
+        <small>Best results with one clothing item on a plain background</small>
+      </label>
+      <div class="preview-wrap" id="previewWrap" hidden><img id="preview" alt="Selected clothing image"><button id="removeBtn" class="text-button">Remove image</button></div>
+      <button id="predictBtn" class="primary" disabled>Classify image <span>→</span></button>
+      <p id="status" class="status">Model status: checking…</p>
+    </div>
+    <div class="result-card">
+      <div class="section-head"><div><span class="step">02</span><h2>Prediction</h2></div><span class="live-dot">● LIVE RESULT</span></div>
+      <div id="emptyState" class="empty-state"><div class="spark">✧</div><h3>Your result will appear here</h3><p>Upload an image and click classify to see the predicted clothing category and confidence score.</p></div>
+      <div id="result" hidden>
+        <div class="result-label">PREDICTED CATEGORY</div><h3 id="predictionName" class="prediction-name">—</h3>
+        <div class="confidence-row"><span>Confidence</span><strong id="confidence">0%</strong></div>
+        <div class="meter"><div id="meterFill"></div></div>
+        <div class="result-label top-label">TOP 3 PREDICTIONS</div><div id="topPredictions"></div>
+        <p id="modelNote" class="note"></p>
+      </div>
+    </div>
+  </section>
+  <section class="lower-grid">
+    <article class="info-card"><span class="step">03</span><h2>Model performance</h2><p>Compare the dense ANN with a simple linear baseline on the Fashion-MNIST test set.</p>
+      <div id="metrics" class="metrics"><span class="muted">Train the model to load evaluation metrics.</span></div>
+    </article>
+    <article class="info-card"><span class="step">04</span><h2>Why CNNs can do better</h2><p>A dense ANN flattens a 28×28 image into 784 values. This removes the explicit 2D neighbourhood structure of pixels.</p>
+      <ul><li><b>Local patterns:</b> CNN filters learn edges, textures and shapes.</li><li><b>Weight sharing:</b> the same filter detects a feature across image locations.</li><li><b>Spatial hierarchy:</b> deeper layers combine simple patterns into clothing parts.</li></ul>
+    </article>
+  </section>
+  <footer>STUDENT PROJECT · FASHION PRODUCT CLASSIFICATION USING ANN <span>Built with TensorFlow + FastAPI</span></footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
